@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Objects;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
@@ -13,13 +14,13 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Проверка csv-файла из zip")
 public class CsvParsingFromZipTest {
-    private ClassLoader cl = CsvParsingFromZipTest.class.getClassLoader();
+    private final ClassLoader cl = CsvParsingFromZipTest.class.getClassLoader();
 
 
     @Test
     @DisplayName("Проверка имени csv-файла")
     void csvParsingNameTest() throws Exception {
-        try (ZipInputStream zis = new ZipInputStream(cl.getResourceAsStream("test.zip"))) {
+        try (ZipInputStream zis = new ZipInputStream(Objects.requireNonNull(cl.getResourceAsStream("test.zip")))) {
             ZipEntry entry;
             boolean zipHaveCsv = false;
 
@@ -38,7 +39,7 @@ public class CsvParsingFromZipTest {
     @Test
     @DisplayName("Проверка размера csv-файла")
     void csvParsingSizeTest() throws Exception {
-        try (ZipInputStream zis = new ZipInputStream(cl.getResourceAsStream("test.zip"))) {
+        try (ZipInputStream zis = new ZipInputStream(Objects.requireNonNull(cl.getResourceAsStream("test.zip")))) {
             ZipEntry entry;
             boolean zipHaveCsv = false;
 
@@ -59,7 +60,7 @@ public class CsvParsingFromZipTest {
     @Test
     @DisplayName("Проверка данных csv-файла")
     void csvParsingDataTes() throws Exception {
-        try (ZipInputStream zis = new ZipInputStream(cl.getResourceAsStream("test.zip"))) {
+        try (ZipInputStream zis = new ZipInputStream(Objects.requireNonNull(cl.getResourceAsStream("test.zip")))) {
             ZipEntry entry;
             boolean zipHaveCsv = false;
 

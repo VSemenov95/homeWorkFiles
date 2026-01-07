@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class JsonParsingTest {
-    private ClassLoader cl = JsonParsingTest.class.getClassLoader();
+    private final ClassLoader cl = JsonParsingTest.class.getClassLoader();
     private static final JsonFactory jsonFactory = new JsonFactory();
 
     @DisplayName("Проверка Json-файла")

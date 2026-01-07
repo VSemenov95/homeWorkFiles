@@ -4,6 +4,7 @@ import com.codeborne.xlstest.XLS;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.Objects;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
@@ -13,12 +14,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class XlsxParsingFromZipTest {
-    private ClassLoader cl = tests.PdfParsingFromZipTest.class.getClassLoader();
+    private final ClassLoader cl = tests.PdfParsingFromZipTest.class.getClassLoader();
 
     @Test
     @DisplayName("Проверка имени xls-файла")
     void xlsxParsingNameTest() throws Exception {
-        try (ZipInputStream zis = new ZipInputStream(cl.getResourceAsStream("test.zip"))) {
+        try (ZipInputStream zis = new ZipInputStream(Objects.requireNonNull(cl.getResourceAsStream("test.zip")))) {
             ZipEntry entry;
             boolean zipHaveXls = false;
 
@@ -37,7 +38,7 @@ public class XlsxParsingFromZipTest {
     @Test
     @DisplayName("Проверка размера xlsx-файла")
     void xlsParsingSizeTest() throws Exception {
-        try (ZipInputStream zis = new ZipInputStream(cl.getResourceAsStream("test.zip"))) {
+        try (ZipInputStream zis = new ZipInputStream(Objects.requireNonNull(cl.getResourceAsStream("test.zip")))) {
             ZipEntry entry;
             boolean zipHaveXls = false;
 
@@ -56,7 +57,7 @@ public class XlsxParsingFromZipTest {
     @Test
     @DisplayName("Проверка данных xlsx-файла")
     void pdfParsingSizeTest() throws Exception {
-        try (ZipInputStream zis = new ZipInputStream(cl.getResourceAsStream("test.zip"))) {
+        try (ZipInputStream zis = new ZipInputStream(Objects.requireNonNull(cl.getResourceAsStream("test.zip")))) {
             ZipEntry entry;
             boolean zipHaveXls = false;
 
