@@ -1,0 +1,17 @@
+{
+  "number": "TST-1",
+  "name": "Test name",
+  "areaTemplateType": "Канбан",
+  "domain": "default",
+  "entityTypesStatusModels": [
+    {
+      "entityType": "epic",
+      "statusModel": "epicStatusModel"
+    },
+    {
+      "entityType": "story",
+      "statusModel": "storyStatusModel"
+    }
+  ],
+  "type": "area_template"
+}
